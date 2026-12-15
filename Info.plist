@@ -3,6 +3,7 @@
 <plist version="1.0"><dict>
 <key>CFBundleIdentifier</key><string>app.zoomreel.macos</string>
 <key>CFBundleExecutable</key><string>ZoomReel</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleName</key><string>ZoomReel</string>
 <key>CFBundleDisplayName</key><string>ZoomReel</string>
 <key>CFBundlePackageType</key><string>APPL</string>
@@ -10,5 +11,6 @@
 <key>CFBundleVersion</key><string>1</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
+<key>NSHighResolutionCapable</key><true/>
 <key>NSScreenCaptureUsageDescription</key><string>ZoomReel records the window or display you select and processes it locally. Nothing is uploaded.</string>
 </dict></plist>

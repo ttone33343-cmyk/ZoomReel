@@ -32,12 +32,23 @@ enum ReelFormat: Sendable { case mp4, gif }
 
 enum VideoEncoding {
     static func input(width: Int, height: Int, realtime: Bool) -> AVAssetWriterInput {
-        let rate = max(900_000, min(24_000_000, width * height * (realtime ? 9 : 7)))
+        let rate: Int = realtime
+            ? max(2_000_000, min(18_000_000, width * height * 6))
+            : max(1_600_000, min(4_500_000, Int(Double(width * height) * 2.1)))
+        var compression: [String: Any] = [
+            AVVideoAverageBitRateKey: rate,
+            AVVideoExpectedSourceFrameRateKey: 30,
+            AVVideoMaxKeyFrameIntervalKey: realtime ? 60 : 90,
+            AVVideoAllowFrameReorderingKey: !realtime
+        ]
+        if !realtime {
+            compression[AVVideoProfileLevelKey] = AVVideoProfileLevelH264HighAutoLevel
+        }
         let settings: [String: Any] = [
-            AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: width, AVVideoHeightKey: height,
-            AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: rate,
-                AVVideoExpectedSourceFrameRateKey: 30, AVVideoMaxKeyFrameIntervalKey: 60,
-                AVVideoAllowFrameReorderingKey: false]
+            AVVideoCodecKey: AVVideoCodecType.h264,
+            AVVideoWidthKey: width,
+            AVVideoHeightKey: height,
+            AVVideoCompressionPropertiesKey: compression
         ]
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
         input.expectsMediaDataInRealTime = realtime

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081412">
+<meta name="description" content="ZoomReel turns clicks into smooth auto-zooms. A tiny native macOS screen recorder with studio backdrops and one-click MP4 and GIF exports.">
+<title>ZoomReel · A tiny screen recorder for polished demos</title>
+<style>
+:root{color-scheme:dark;--ink:#eef8f3;--low:#aec4bb;--mint:#9df3cb;--line:#c7ffea25;--bg:#080f10}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);background:radial-gradient(ellipse 82% 46% at 50% 9%,#174537 0%,#0b1e1a 53%,var(--bg) 100%);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible,video:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
+.shell{width:min(1100px,calc(100% - 56px));margin-inline:auto}header{max-width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 0;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:11px;font-weight:720;font-size:20px;letter-spacing:-.035em}
+.logo{display:grid;place-items:center;background:linear-gradient(145deg,#357d65,#164639);width:35px;height:35px;border:1px solid #8ef3c165;border-radius:10px;color:#c2ffe0;box-shadow:0 0 22px #38efb828,inset 0 1px #b6ffdd44}
+nav{display:flex;gap:22px;font-size:14px;color:var(--low)}nav a:hover,footer a:hover{color:var(--mint)}
+.hero{text-align:center;padding-top:65px}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:5px 12px;border:1px solid #8cf4c542;border-radius:100px;background:#82f9bf11;color:#caffea;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:#97ffcc;box-shadow:0 0 10px #7bffba9e}
+h1,h2,h3,p{margin:0}h1{max-width:930px;margin:20px auto 16px;font-size:clamp(42px,8.1vw,95px);font-weight:760;letter-spacing:-.079em;line-height:1.02}h1 span{display:block;color:var(--mint)}
+.intro{max-width:580px;margin:auto;color:#c4d9d1;font-size:clamp(16px,2vw,20px);line-height:1.5}
+.cta{display:inline-flex;align-items:center;gap:13px;margin-top:26px;padding:12px 20px;border:1px solid #c4ffe1;border-radius:11px;color:#0b271d;background:linear-gradient(#c5ffe4,#7de7b5);font-weight:730;box-shadow:0 10px 30px #67f0ac29,inset 0 1px #f0fff6;transition:background .16s,transform .16s}.cta:hover{background:#c5ffe3;transform:translateY(-2px)}
+.spec{margin:10px 0 0;color:var(--low);font-size:12px;line-height:1.5}
+.demo{margin:36px auto 0;max-width:920px;padding:8px;background:#c7ffeb08;border:1px solid var(--line);border-radius:20px;box-shadow:0 26px 72px #0008,inset 0 1px #ffffff0b}
+video{display:block;background:#102820;width:100%;aspect-ratio:16/9;border-radius:13px}
+.caption{max-width:905px;margin:10px auto 0;display:flex;justify-content:space-between;text-align:left;gap:12px;color:#a7c0b5;font-size:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:52px 0 13px}
+.card,.privacy{background:linear-gradient(150deg,#b9f9e50d,#9ff9d103);border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:inset 0 1px #ffffff0a}
+.card .tip{display:grid;place-content:center;width:35px;height:35px;border-radius:9px;border:1px solid #a9ffe336;background:#8cffca13;color:var(--mint);font-size:20px;margin:0 0 15px}
+.card h2,.privacy h2{font-size:18px;letter-spacing:-.033em;line-height:1.3;margin-bottom:8px}
+.card p,.privacy p{font-size:14px;color:var(--low);line-height:1.56}
+.privacy{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.lock{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--mint);background:#b0ffdb13;border:1px solid var(--line)}.privacy h2{margin-bottom:3px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);margin-top:42px;padding:20px 0 30px;color:var(--low);font-size:13px}footer div{display:flex;gap:18px}footer b{color:#e4f2eb}
+@media(max-width:700px){.shell{width:calc(100% - 34px)}.hero{padding-top:53px}.features{grid-template-columns:1fr;margin-top:34px}.demo{margin-top:27px;padding:4px;border-radius:13px}video{border-radius:9px}.intro{max-width:420px}.card,.privacy{padding:19px}.caption{gap:6px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <a class="brand" href="./" aria-label="ZoomReel home"><span class="logo" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 10V4h6m10 10v6h-6"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></svg></span>ZoomReel</a>
+  <nav aria-label="Project links"><a href="https://github.com/ttone33343-cmyk/ZoomReel">GitHub</a><a href="https://github.com/ttone33343-cmyk/ZoomReel/issues">Feedback</a></nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="headline">
+    <p class="badge">Free &amp; open-source beta</p>
+    <h1 id="headline">Show the click.<span>Skip the timeline.</span></h1>
+    <p class="intro">A native Mac screen recorder that turns clicks into smooth camera moves. Pick a backdrop, preview your take, and export.</p>
+    <a class="cta" href="https://github.com/ttone33343-cmyk/ZoomReel/releases/latest">Download Free Beta <span aria-hidden="true">↓</span></a>
+    <p class="spec">ZoomReel-0.1.0-arm64.dmg · 1.4 MB · macOS 14+ Apple Silicon</p>
+    <figure class="demo">
+      <video id="demo" muted loop playsinline controls preload="metadata" poster="assets/preview-studio.png" aria-label="Ten-second ZoomReel product demo">
+        <source src="assets/demo.mp4" type="video/mp4">
+        <a href="assets/demo.mp4">Watch the ZoomReel demo</a>
+      </video>
+    </figure>
+    <p class="caption"><span>Simulated product demo</span><span>10 SECONDS · SILENT</span></p>
+  </section>
+  <section class="features" aria-label="Features">
+    <article class="card"><span class="tip" aria-hidden="true">⌖</span><h2>Click-driven Auto-Zoom</h2><p>Record a window or your main display. ZoomReel follows your clicks, eases in, and pulls back on its own.</p></article>
+    <article class="card"><span class="tip" aria-hidden="true">◒</span><h2>4 Studio Backdrops &amp; Metal GPU</h2><p>Pick a gradient, adjust the corners, and see the result before you export. Composition uses Metal when available.</p></article>
+    <article class="card"><span class="tip" aria-hidden="true">↗</span><h2>1-Click Web MP4 &amp; README GIF</h2><p>Export H.264 video for a launch post or a looping GIF for your README, straight to your Desktop.</p></article>
+  </section>
+  <section class="privacy" aria-labelledby="privacy-title">
+    <span class="lock" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span>
+    <div><h2 id="privacy-title">100% local</h2><p>Recordings stay on your Mac. No uploads, no telemetry, and no microphone or system audio capture in this beta.</p></div>
+  </section>
+</main>
+<footer><span><b>ZoomReel</b> · Free beta</span><div><a href="https://github.com/ttone33343-cmyk/ZoomReel">GitHub</a><a href="https://github.com/ttone33343-cmyk/ZoomReel/issues">Feedback</a></div></footer>
+</div>
+<script>
+const demo = document.querySelector('#demo');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  demo.autoplay = true;
+  demo.play().catch(() => {});
+}
+</script>
+</body>
+</html>
